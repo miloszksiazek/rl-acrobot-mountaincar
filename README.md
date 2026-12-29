@@ -5,7 +5,42 @@ We compare a value-based algorithm (DQN) with an actor-critic one (PPO) from
 Agents may be trained on different reward functions, but they are always compared on the
 **original** reward of the environment.
 
-Status: Acrobot-v1 training is in progress; MountainCar-v0 is next.
+Status: Acrobot-v1 is done; MountainCar-v0 is next.
+
+## Results on Acrobot-v1
+
+![Learning curves](results/learning_curves_Acrobot-v1.png)
+![Final results](results/final_Acrobot-v1.png)
+
+Mean return on the original reward, 100 evaluation episodes per seed, 3 seeds
+(solved = -100 or higher):
+
+| Algorithm | Training reward | Mean | Each seed | Steps until first solved | Time per run |
+|---|---|---|---|---|---|
+| DQN | original | -70.9 | -71, -68, -74 | 20k, 30k, 10k | 7.3 min |
+| PPO | original | -80.3 | -81, -83, -77 | 40k, 80k, 30k | 1.4 min |
+| DQN | height | -86.9 | -71, **-120**, -69 | 10k, 10k, 10k | 7.3 min |
+| PPO | height | -78.9 | -82, -80, -75 | 20k, 20k, 30k | 1.4 min |
+
+- On the original reward DQN ends better and needs fewer environment steps, but a run takes about
+  5 times longer, because it makes many more network updates.
+- The height reward speeds up early learning for both algorithms. It does not clearly improve the final result.
+- One DQN agent trained on the height reward is not solved: it timed out in 6 of 100 episodes.
+  Its last evaluation during training (20 episodes) was -82, so 20 episodes were too few to notice.
+
+Limits: 3 seeds are few, each combination in the search was trained with one seed, and the
+hyperparameters were tuned on the original reward only.
+
+### Setup of the experiments
+
+- 150,000 environment steps per run for both algorithms; the final model is the last one, not the best checkpoint.
+- Random search: 10 of 72 combinations per algorithm. Score = mean evaluation return over the
+  learning curve. All combinations: `results/tuning_Acrobot-v1.csv`.
+- Selected DQN: learning rate 0.001, gamma 0.995, network [256, 256], exploration fraction 0.4.
+- Selected PPO: learning rate 0.003, gamma 0.99, network [64, 64], entropy coefficient 0.03.
+- We first scaled all observations to [-1, 1]. In a 60,000-step check with 2 seeds, DQN then never
+  reached the goal (-500, -500); without scaling it solved the task (-80, -84). We removed the scaling.
+- Hardware: cloud machine, 4 cores of an Intel Xeon 2.80 GHz, 15 GB RAM, no GPU, 4 runs in parallel.
 
 ## Setup (VS Code)
 
