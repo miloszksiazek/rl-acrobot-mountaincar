@@ -38,7 +38,7 @@ hyperparameters were tuned on the original reward only.
   learning curve. All combinations: `results/tuning_Acrobot-v1.csv`.
 - Selected DQN: learning rate 0.001, gamma 0.995, network [256, 256], exploration fraction 0.4.
 - Selected PPO: learning rate 0.003, gamma 0.99, network [64, 64], entropy coefficient 0.03.
-- We first scaled all observations to [-1, 1]. In a 60,000-step check with 2 seeds, DQN then never
+- We first scaled all observations to [-1, 1]. In a 60,000-step check with 2 seeds, DQN then almost never
   reached the goal (-500, -500); without scaling it solved the task (-80, -84). We removed the scaling.
 - Hardware: cloud machine, 4 cores of an Intel Xeon 2.80 GHz, 15 GB RAM, no GPU, 4 runs in parallel.
 
