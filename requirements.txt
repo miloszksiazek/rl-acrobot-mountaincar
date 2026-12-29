@@ -1,0 +1,4 @@
+stable-baselines3==2.9.2
+gymnasium[classic-control]==1.4.0
+matplotlib
+imageio[ffmpeg]
